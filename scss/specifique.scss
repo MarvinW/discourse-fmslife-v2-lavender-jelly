@@ -1,0 +1,398 @@
+// Ce qui est propre à ce thème. Le cœur commun (jelly-core.scss) utilise :
+//  - les variables $jelly-… : une valeur qui change d'un thème à l'autre
+//  - les mixins jelly-hook-XX : un morceau de code inséré à un endroit précis du cœur
+// Un mixin vide veut dire : rien à cet endroit pour ce thème.
+
+// ===== Valeurs propres au thème =====
+$jelly-border-01: 0.1rem solid var(--header_primary);
+$jelly-color-02: var(--header_primary);
+$jelly-border-03: 0.1rem solid var(--header_primary);
+$jelly-color-04: var(--header_primary);
+$jelly-color-05: var(--header_primary);
+$jelly-color-06: var(--header_primary);
+
+// ===== Morceaux propres au thème =====
+// ---- jelly-hook-01 ----
+@mixin jelly-hook-01 {
+
+@font-face {
+  font-family: FMUniverse;
+  src: url(https://fmslife.fr/uploads/short-url/p9cg85HLh8b5HGXlDkdHTQnNv6Z.ttf);
+}
+}
+
+// ---- jelly-hook-02 ----
+@mixin jelly-hook-02 {
+}
+
+// ---- jelly-hook-03 ----
+@mixin jelly-hook-03 {
+        --grootUEL: #e85c24;
+}
+
+// ---- jelly-hook-04 ----
+@mixin jelly-hook-04 {
+        --grootParma:#ec80ed;
+        --grootPinkPunk:#f13388;
+        --grootChampions:#2652f3;
+        --grootOrangePastel: #ffa067;
+        --grootJaunePastel : #edea8b;
+        --grootJauneFluo : #fff700;
+        --grootOr : #E5BA41;
+        --grootOrPastel : #FBE580;
+        --grootBordeaux : #68091b;
+        --grootBurgundy : #7A2048;
+        --grootRoseFluo : #fe019a;
+        --grootMarron : #B87C4C;
+        --grootTerracotta : #B75B48;
+        --grootNoir : #000000;
+        --grootBlanc : #FFFFFF;
+        
+}
+
+// ---- jelly-hook-05 ----
+@mixin jelly-hook-05 {
+                border: 0.1rem solid var(--tertiary) !important;
+}
+
+// ---- jelly-hook-06 ----
+@mixin jelly-hook-06 {
+    #site-logo.logo-big {
+      content: url($long27); // ton grand logo
+      max-height: 110px; // ajuste selon le rendu
+    }
+    
+    // Logo réduit (après scroll)
+    #site-logo.logo-small {
+      content: url($small27); // ton petit logo
+      max-height: 45px; // adapte à la hauteur du header sticky
+    }
+    
+    
+}
+
+// ---- jelly-hook-07 ----
+@mixin jelly-hook-07 {
+  
+
+     .tag-fm25.tag-futurewonder, .category-fm-25, .category-fm-25-telechargements, .category-fm-25-team-guides , .category-fm-25-shortlists, .category-fm-25-challenges, .category-fm-25-support {
+  --primaryFM23: #f1e8c2;
+  --secondaryFM23: #b5a55e;
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #514820);
+  @include jelly-logo($big25, $small25);
+}
+}
+
+// ---- jelly-hook-08 ----
+@mixin jelly-hook-08 {
+   .tag-fm26.tag-futurewonder, .category-fm26, .category-fm26-mods-box, .category-fm26-world-tour, .category-fm26-scouting-universe, .category-fm26-challenges, .category-fm26-zone-dassistance {
+  --secondaryFM23: #f3f277;
+  --primaryFM23: #dc143c;
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #5c1221);
+  #site-logo.logo-big {
+      content: url($big26);                  
+      max-height: 110px;                         
+    }
+  #site-logo.logo-small {
+      content: url($small26);                  
+      max-height: 45px;                                        
+    }
+  .d-header .logo-big {
+      display: block;
+    }
+    .d-header .title {
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
+  #site-logo {
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
+  .d-header #site-logo{
+        padding-bottom: 0px !important;
+        margin-left: 0px;
+    }
+  strong, h1, h2, h3 {
+        color: #F5E0E0;
+    }
+  em {
+        color: var(--secondaryFM23);
+    }
+  hr {
+        border-radius: 1em;
+        background: transparent;
+        border: 3px solid var(--primaryFM23);
+        height: 0.7em;
+    }
+}
+}
+
+// ---- jelly-hook-09 ----
+@mixin jelly-hook-09 {
+   .tag-fm27.tag-test, .tag-fm27.tag-futurewonder , .category-admin-zone-bordel-groot, .category-devloppement-fm27, .category-devloppement-fm-27-waitlist, .category-devloppement-en-cours, .category-devloppement-a-publier, .category-fm27, .category-fm27-mods-box, .category-fm27-world-tour, .category-fm27-scouting-universe, .category-fm27-challenges, .category-fm27-zone-dassistance {
+  --secondaryFM23: #cc98ff !important;
+  --primaryFM23: #1d404f !important;
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #5c1221);
+  #site-logo.logo-big {
+      content: url($long27);                  
+      max-height: 110px;                         
+    }
+  #site-logo.logo-small {
+      content: url($small27);                  
+      max-height: 45px;                                        
+    }
+  .d-header .logo-big {
+      display: block;
+    }
+    .d-header .title {
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
+  #site-logo {
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
+  .d-header #site-logo{
+        padding-bottom: 0px !important;
+        margin-left: 0px;
+    }
+  strong {
+        color: #cc98ff;
+        font-family: 'FMUniverse', sans-serif !important;
+    }
+  h1, h2, h3 {
+        color: #cc98ff;
+        text-transform: uppercase !important;
+        font-family: 'FMUniverse', sans-serif !important;
+    }
+  em {
+        color: var(--secondaryFM23);
+    }
+  hr {
+        border-radius: 1em;
+        background: transparent;
+        border: 3px solid var(--primaryFM23);
+        height: 0.7em;
+    }
+}
+
+}
+
+// ---- jelly-hook-10 ----
+@mixin jelly-hook-10 {
+   .tag-jelly_vert {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootSporting);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+    .tag-jelly_bleu {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootBlue);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_rouge {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootRed);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_orange {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootUEL);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_jaune {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootYellow);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_violet {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootViolet);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_cyan {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootSudamericana);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_rose {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootPinkPunk);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_gris {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootGrey);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_vertfluo {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootFluoG);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_sapin {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootConcacaf);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_salmon {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootAFC);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_liberta {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootLiberta);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_parme {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootParma);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_rosepastel {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootPink);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_orangepastel {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootOrangePastel);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_jaunepastel {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootJaunePastel);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_or {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootOr);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_orpastel {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootOrPastel);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_bordeaux {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootBordeaux);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_burgundy {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootBurgundy);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_rosefluo {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootRoseFluo);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_marron {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootMarron);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+
+.tag-jelly_terracotta {
+  --secondaryFM23: #FFF;
+  --primaryFM23: var(--grootTerracotta);
+  @include jelly-zone($p: var(--primaryFM23), $s: var(--secondaryFM23), $unread: #444089);
+  @include jelly-logo($big20, $small20);
+}
+   
+table.topic-list {
+        border-spacing: 9px;
+        border-collapse: separate;
+        padding: 0.2em;
+        width: 100% !important;
+
+        thead {
+            th {
+                border-radius: 0.7em;
+                margin-block: 0.4em;
+                border: 0.1rem solid var(--header_primary);
+                background-color: transparent !important;
+                color: var(--header_primary) !important;
+            }
+        }
+
+        tbody {
+            td {
+                border-radius: 0.7em;
+                margin-block: 0.4em;
+                border: 0.1rem solid #0f4f54 !important;
+                a.title {
+                    font-size: small;
+                }
+            }
+            
+        }
+    }
+}
+
+// ---- jelly-hook-11 ----
+@mixin jelly-hook-11 {
+                    display:none;
+}
+
+// ---- jelly-hook-12 ----
+@mixin jelly-hook-12 {
+            h1, h2, h3, strong {
+                color: var(--grootSalmon);
+                text-transform: uppercase;
+            }
+}
+
+// ---- jelly-hook-13 ----
+@mixin jelly-hook-13 {
+                //display:none;
+}
+
