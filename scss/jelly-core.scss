@@ -1,5 +1,11 @@
 @include jelly-hook-01; // propre à chaque thème (Crimson, Lavender)
 
+// Valeurs par défaut, qu'un thème peut redéfinir dans scss/specifique.scss
+$jelly-accent: var(--header_background) !default;          // couleur d'accent lisible en texte sur fond sombre
+$jelly-btn-primary-text: var(--secondary) !default;        // texte des boutons principaux (fond = couleur du thème)
+$jelly-bloc-border: 0.1rem solid var(--tertiary) !default; // contour des blocs
+$jelly-bloc-radius: 0.7em !default;                        // arrondi des blocs
+
 @font-face {
   font-family: BoldFont;
   src: url(https://fmslife.fr/uploads/short-url/bvSHpbwb6S4WndaPDxLRLWYKGIK.ttf);
@@ -3370,4 +3376,132 @@ html
     }
     }
     
+}
+
+// ==========================================================================
+// Blocs Jelly partout : zones de Discourse que le thème n'habillait pas
+// (menu du compte, notifications, profil, préférences, recherche, badges,
+// groupes, champs de l'éditeur, fenêtres pop-up) + lisibilité des liens.
+// ==========================================================================
+@mixin jelly-bloc($pad: null) {
+  border: $jelly-bloc-border !important;
+  border-radius: $jelly-bloc-radius !important;
+  box-sizing: border-box;
+  @if $pad { padding: $pad; }
+}
+
+// ---- Lisibilité : liens, onglet actif, boutons principaux -----------------
+html:root {
+  --d-link-color: #{$jelly-accent};
+  --d-nav-color--active: #{$jelly-accent};
+  --d-nav-color--hover: #{$jelly-accent};
+  --d-nav-border-color--active: #{$jelly-accent};
+  --d-button-primary-text-color: #{$jelly-btn-primary-text};
+  --d-button-primary-icon-color: #{$jelly-btn-primary-text};
+  --d-button-primary-text-color--hover: #{$jelly-btn-primary-text};
+  --d-button-primary-icon-color--hover: #{$jelly-btn-primary-text};
+}
+
+// ---- Champs de saisie ------------------------------------------------------
+html {
+  input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"], [type="url"]),
+  textarea:not(.d-editor-input) {
+    @include jelly-bloc;
+  }
+  #reply-control {
+    #reply-title,
+    .category-input .select-kit-header,
+    .mini-tag-chooser .select-kit-header,
+    .users-input .select-kit-header {
+      @include jelly-bloc;
+    }
+    .composer-fields {
+      padding: 0 0.6em;
+      box-sizing: border-box;
+      .title-and-category { gap: 0.4em; margin-bottom: 0.4em; }
+      .category-input,
+      .mini-tag-chooser { margin: 0 0 0.4em 0; }
+    }
+  }
+}
+
+// ---- Menu du compte / notifications (panneau) -------------------------------
+html .menu-panel {
+  @include jelly-bloc;
+  overflow: hidden;
+}
+html .user-menu .quick-access-panel {
+  ul { padding: 0.3em; }
+  li {
+    @include jelly-bloc;
+    margin: 0 0 0.3em 0;
+  }
+}
+
+// ---- Page Notifications ---------------------------------------------------
+html .user-notifications-list {
+  li.notification {
+    @include jelly-bloc;
+    margin-bottom: 0.4em;
+  }
+}
+
+// ---- Profil : flux d'activité, résumé, badges --------------------------------
+html .user-stream .user-stream-item,
+html .user-stream .post-list-item {
+  @include jelly-bloc(0.6em 0.8em);
+  margin-bottom: 0.5em;
+  border-bottom: $jelly-bloc-border !important;
+}
+html .user-summary-page {
+  .stats-section,
+  .badges-section,
+  .top-section .top-sub-section {
+    @include jelly-bloc(0.6em 0.9em);
+  }
+  .stats-section { margin-bottom: 0.8em; }
+  // Sections à deux colonnes (meilleures réponses / sujets…) : grille au lieu des flottants
+  .top-section:has(> .top-sub-section) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0.8em;
+    &::before,
+    &::after { content: none; display: none; }
+  }
+  .top-section .top-sub-section {
+    width: auto !important;
+    margin: 0 !important;
+    float: none !important;
+  }
+  .top-section .top-sub-section ul { border-left: 0; }
+  .top-section .top-sub-section li { border-left: 0 !important; }
+}
+html .badge-card,
+html .group-box {
+  @include jelly-bloc;
+}
+
+// ---- Préférences ----------------------------------------------------------
+html .user-preferences .control-group {
+  @include jelly-bloc(0.6em 0.9em);
+  min-width: 100%;
+  width: fit-content; // certains champs (éditeur, fuseau horaire) dépassent la largeur du formulaire
+  max-width: calc(100vw - 2em);
+}
+
+// ---- Recherche ------------------------------------------------------------
+html .search-container {
+  .fps-result {
+    @include jelly-bloc(0.6em 0.8em);
+    margin-bottom: 0.6em;
+  }
+  .search-advanced-options,
+  .search-advanced-filters {
+    @include jelly-bloc;
+  }
+}
+
+// ---- Fenêtres pop-up ------------------------------------------------------
+html .d-modal__container {
+  @include jelly-bloc;
 }

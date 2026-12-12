@@ -10,6 +10,10 @@ $jelly-border-03: 0.1rem solid var(--header_primary);
 $jelly-color-04: var(--header_primary);
 $jelly-color-05: var(--header_primary);
 $jelly-color-06: var(--header_primary);
+// La couleur du thème (#1d404f) est trop sombre pour du texte sur fond sombre :
+// liens, onglet actif et texte des boutons principaux utilisent le lavande.
+$jelly-accent: var(--header_primary);
+$jelly-btn-primary-text: var(--primary);
 
 // ===== Morceaux propres au thème =====
 // ---- jelly-hook-01 ----
