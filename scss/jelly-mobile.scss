@@ -51,20 +51,64 @@ html .topic-post .topic-meta-data .names .user-title {
   font-size: 0.8em;
 }
 
-// ---- 5. Liste des sujets : cartes plus sobres --------------------------------
-// Avant : avatar 48 px, titre plus gros que tout, icône + pseudo + catégorie + étiquettes
-// sur 2-3 lignes, compteur de réponses énorme. Ici : avatar 32 px, titre 0,9rem,
-// une seule ligne d'infos en petit (coupée par « … » si trop longue), compteur discret.
-html .topic-list { border-spacing: 0 6px !important; }
-html .topic-list .topic-list-item td.topic-list-data { padding: 8px 10px !important; }
-html .topic-list .topic-list-item .pull-left img.avatar {
-  width: 32px !important;
-  height: 32px !important;
+// ---- 5. Liste des sujets : cartes sobres (inspiré d'iunctis.fr) -------------
+// Disposition en grille dans chaque carte :
+//   [ titre (+ extrait) ........................ ] [ avatar du dernier auteur ]
+//   [ catégorie · étiquettes ....... ] [ 💬 réponses ] [ date ]
+// Les marqueurs FMSLife restent : blocs à contour arrondi, préfixes [STORY]…,
+// pastille des messages non lus, couleur de catégorie.
+html .topic-list { border-spacing: 0 !important; }
+// une carte par ligne, sur toute la largeur (Discourse limite la cellule à 300 px)
+html .topic-list tbody:has(> .topic-list-item) { display: block; }
+html .topic-list .topic-list-item {
+  display: block;
+  margin-bottom: 6px;
+  border-bottom: 0 !important;
 }
-html .topic-list .topic-list-item .topic-item-metadata { margin-left: 42px !important; }
+html .topic-list .topic-list-item td.topic-list-data {
+  max-width: none !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "titre titre avatar"
+    "infos reponses date";
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+  padding: 8px 10px !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  // on « aplatit » les conteneurs pour placer leurs enfants dans la grille
+  .topic-item-metadata,
+  .topic-item-stats { display: contents !important; }
+  // le « clearfix » deviendrait une case vide de la grille (bande vide en bas)
+  .topic-item-stats::before,
+  .topic-item-stats::after { content: none !important; display: none !important; }
+  .main-link { grid-area: titre; min-width: 0; width: auto !important; margin: 0 !important; }
+  .pull-left {
+    grid-area: avatar;
+    align-self: start;
+    float: none !important;
+    margin: 0 !important;
+    img.avatar { width: 26px !important; height: 26px !important; }
+  }
+  .pull-right {
+    grid-area: reponses;
+    float: none !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .topic-item-stats__category-tags { grid-area: infos; }
+  .num.activity {
+    grid-area: date;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
 html .topic-list .main-link a.title {
-  font-size: 0.9rem !important;
-  font-weight: 600;
+  font-size: 0.95rem !important;
   line-height: 1.3;
   // préfixes en image ([STORY], [SAISON 2]…) à la hauteur du texte
   img.emoji {
@@ -73,48 +117,53 @@ html .topic-list .main-link a.title {
     vertical-align: -0.15em;
   }
 }
-html .topic-list .topic-list-item :is(.posts-map, .badge-posts, .posts-map .number) {
-  font-size: 0.85rem !important;
+html .topic-list .topic-list-item.unread-posts a.title,
+html .topic-list .topic-list-item.new-topic a.title,
+html .topic-list .topic-list-item:not(.visited) a.title { font-weight: 600; }
+// nombre de réponses : petit, précédé d'une bulle
+html .topic-list .topic-list-item .posts-map {
+  &, .badge-posts, .number { font-size: 0.75rem !important; font-weight: 400 !important; }
+  .badge-posts { display: inline-flex; align-items: center; gap: 3px; padding: 0 !important; }
+  .badge-posts::before {
+    content: "";
+    width: 0.95em;
+    height: 0.95em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 }
 html .topic-list .topic-post-badges .badge-notification {
-  font-size: 0.7rem !important;
+  font-size: 0.68rem !important;
   padding: 0.15em 0.45em !important;
   min-width: 0;
 }
-html .topic-list .topic-item-stats {
+html .topic-list .topic-item-stats__category-tags {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 0.75rem !important;
-  margin-top: 4px;
-  flex-wrap: nowrap !important;
-  align-items: center;
-  gap: 8px;
-  .topic-item-stats__category-tags {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 0.75rem !important;
-  }
-  .topic-creator .d-icon { display: none; }
-  :is(.topic-creator, .badge-category__wrapper, .discourse-tags, .discourse-tag, .badge-category__name) {
-    font-size: 0.75rem !important;
-  }
-  .num.activity {
-    flex: 0 0 auto;
-    margin-left: auto;
-    font-size: 0.72rem !important;
-    opacity: 0.8;
-    * { font-size: inherit !important; }
-  }
+  // l'auteur est déjà représenté par l'avatar à droite
+  .topic-creator { display: none !important; }
+  :is(.badge-category__wrapper, .badge-category__name, .discourse-tags, .discourse-tag) { font-size: 0.75rem !important; }
+  .discourse-tags { margin-left: 6px; opacity: 0.75; }
+}
+html .topic-list .topic-list-item .num.activity {
+  &, * { font-size: 0.72rem !important; }
+  opacity: 0.75;
+  white-space: nowrap;
 }
 html .topic-list .topic-excerpt {
   font-size: 0.8rem !important;
   line-height: 1.35 !important;
-  display: -webkit-box;
+  width: auto !important;
+  max-width: 100% !important;
+  display: -webkit-box !important;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  opacity: 0.8;
+  opacity: 0.75;
   margin-top: 2px;
 }
 
