@@ -27,3 +27,7 @@ html .topic-post .topic-meta-data .names {
     margin-left: 3em;
     margin-top: 0.4em;
 }
+
+// Optimisations mobile communes aux 3 thèmes Jelly (FICHIER GÉNÉRÉ : modifier
+// fmslife-themes/jelly-core/jelly-mobile.scss puis lancer tools/build-jelly.sh)
+@import "jelly-mobile";
