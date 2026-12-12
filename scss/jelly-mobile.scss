@@ -81,3 +81,40 @@ html .category-list-item .badge-category__name,
 html .category-list-item .category-name {
   white-space: normal !important;
 }
+
+// ---- 7. Éditeur de message (composer) ---------------------------------------
+// Sur ordinateur, la barre d'outils passe à la ligne (flex-wrap) avec des boutons
+// de 40 px. Sur téléphone, ça donnait 3 rangées de boutons qui recouvraient le texte
+// en cours de frappe dès que le clavier était ouvert. Ici : une seule rangée qui
+// défile au doigt (comme le Discourse d'origine), boutons plus compacts, marges réduites.
+html #reply-control .d-editor-button-bar {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 4px;
+  padding: 4px 6px;
+  border-width: 1px;
+  border-radius: 10px;
+  &::-webkit-scrollbar { display: none; }
+  > * { flex: 0 0 auto; }
+}
+html #reply-control .d-editor-button-bar :is(.btn, .btn-flat, button, .select-kit, .select-kit .select-kit-header) {
+  height: 34px !important;
+  min-width: 34px;
+  flex: 0 0 auto;
+}
+html #reply-control .d-editor-button-bar .composer-toggle-switch {
+  height: 34px !important;
+  width: 56px !important;
+}
+html #reply-control .reply-to {
+  margin: 0.4em !important;
+}
+html #reply-control .submit-panel {
+  margin-left: 0.4em !important;
+}
+html #reply-control .d-editor-textarea-wrapper {
+  padding: 0.2em;
+}
