@@ -18,11 +18,6 @@ $jelly-btn-primary-text: var(--primary);
 // ===== Morceaux propres au thème =====
 // ---- jelly-hook-01 ----
 @mixin jelly-hook-01 {
-
-@font-face {
-  font-family: FMUniverse;
-  src: url(https://fmslife.fr/uploads/short-url/p9cg85HLh8b5HGXlDkdHTQnNv6Z.ttf);
-}
 }
 
 // ---- jelly-hook-02 ----
@@ -162,12 +157,10 @@ $jelly-btn-primary-text: var(--primary);
     }
   strong {
         color: #cc98ff;
-        font-family: 'FMUniverse', sans-serif !important;
     }
   h1, h2, h3 {
         color: #cc98ff;
         text-transform: uppercase !important;
-        font-family: 'FMUniverse', sans-serif !important;
     }
   em {
         color: var(--secondaryFM23);
